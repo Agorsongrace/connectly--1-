@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: connectly
+    runtime: docker
+    dockerfilePath: ./DockerFile
+    envVars:
+      - key: PORT
+        value: "3000"
+      - key: NODE_ENV
+        value: production
+      - key: TCP_HOST
+        value: "127.0.0.1"
+      - key: TCP_PORT
+        value: "9000"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /app/data/connectly.db
+      - key: APP_URL
+        value: https://connectly.onrender.com
+    disk:
+      name: connectly-data
+      mountPath: /app/data
+      sizeGB: 1
