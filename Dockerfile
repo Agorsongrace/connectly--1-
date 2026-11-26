@@ -16,7 +16,7 @@ RUN pip3 install --no-cache-dir --break-system-packages -r requirements.txt
 
 # Install Node dependencies
 COPY package.json ./
-RUN npm install
+RUN npm install --legacy-peer-deps
 
 # Copy application source
 COPY index.html tsconfig.json vite.config.ts ./
